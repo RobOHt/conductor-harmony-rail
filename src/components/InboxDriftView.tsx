@@ -570,8 +570,12 @@ export const InboxDriftView: React.FC<InboxDriftViewProps> = ({
                       <span className="pill pill-red" data-testid="watermelon-badge">
                         <AlertTriangle size={12} /> Watermelon Contradiction
                       </span>
+                    ) : activeReview.reportedRag !== activeReview.recommendedRag ? (
+                      <span className="pill pill-amber" data-testid="escalation-badge">
+                        <AlertTriangle size={12} /> Escalation Recommended
+                      </span>
                     ) : (
-                      <span className="pill pill-teal">
+                      <span className="pill pill-teal" data-testid="aligned-badge">
                         <CheckCircle2 size={12} /> Status Aligned
                       </span>
                     )}
