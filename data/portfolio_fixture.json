@@ -1,0 +1,2107 @@
+{
+  "asOfDate": "2026-12-22",
+  "portfolioName": "Transformation FY26",
+  "savingsTargetUsd": 12000000,
+  "personas": {
+    "director": {
+      "id": "director",
+      "name": "Sarah Chen",
+      "title": "Program Director (Admin)",
+      "role": "Admin",
+      "allowedWorkstreams": [
+        "WS-MKT",
+        "WS-COST",
+        "WS-INFRA",
+        "WS-MA"
+      ],
+      "explicitInitiativeIds": [
+        "INIT-MKT-01",
+        "INIT-MKT-02",
+        "INIT-MKT-03",
+        "INIT-COST-01",
+        "INIT-COST-02",
+        "INIT-COST-03",
+        "INIT-INFRA-01",
+        "INIT-INFRA-02",
+        "INIT-MA-01",
+        "INIT-MA-02"
+      ],
+      "canViewConfidential": true,
+      "canViewGlDetails": true,
+      "canEditAdminFields": true,
+      "canApproveGates": [
+        "PMO",
+        "Finance",
+        "Risk",
+        "CFO"
+      ],
+      "canPublishFlashReports": true,
+      "canConfirmMcpWrites": true,
+      "accessProvenance": {
+        "INIT-MKT-01": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-MKT-02": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-MKT-03": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-COST-01": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-COST-02": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-COST-03": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-INFRA-01": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-INFRA-02": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-MA-01": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        },
+        "INIT-MA-02": {
+          "accessLevel": "Editor",
+          "source": "Global role: Program Director (Admin)"
+        }
+      }
+    },
+    "workstream_lead": {
+      "id": "workstream_lead",
+      "name": "David Park",
+      "title": "Workstream Lead \u2014 Cost Optimization",
+      "role": "WorkstreamLead",
+      "allowedWorkstreams": [
+        "WS-COST",
+        "WS-INFRA"
+      ],
+      "explicitInitiativeIds": [],
+      "canViewConfidential": false,
+      "canViewGlDetails": true,
+      "canEditAdminFields": false,
+      "canApproveGates": [],
+      "canPublishFlashReports": false,
+      "canConfirmMcpWrites": true,
+      "accessProvenance": {
+        "INIT-MKT-01": {
+          "accessLevel": "Denied",
+          "source": "Excluded by row-level security (confidential or outside workstream scope)"
+        },
+        "INIT-MKT-02": {
+          "accessLevel": "Denied",
+          "source": "Excluded by row-level security (confidential or outside workstream scope)"
+        },
+        "INIT-MKT-03": {
+          "accessLevel": "Denied",
+          "source": "Excluded by row-level security (confidential or outside workstream scope)"
+        },
+        "INIT-COST-01": {
+          "accessLevel": "Editor",
+          "source": "Workstream group: Cost Optimization & shared Infrastructure dependency"
+        },
+        "INIT-COST-02": {
+          "accessLevel": "Editor",
+          "source": "Workstream group: Cost Optimization & shared Infrastructure dependency"
+        },
+        "INIT-COST-03": {
+          "accessLevel": "Editor",
+          "source": "Workstream group: Cost Optimization & shared Infrastructure dependency"
+        },
+        "INIT-INFRA-01": {
+          "accessLevel": "Viewer",
+          "source": "Workstream group: Cost Optimization & shared Infrastructure dependency"
+        },
+        "INIT-INFRA-02": {
+          "accessLevel": "Viewer",
+          "source": "Workstream group: Cost Optimization & shared Infrastructure dependency"
+        },
+        "INIT-MA-01": {
+          "accessLevel": "Denied",
+          "source": "Excluded by row-level security (confidential or outside workstream scope)"
+        },
+        "INIT-MA-02": {
+          "accessLevel": "Denied",
+          "source": "Excluded by row-level security (confidential or outside workstream scope)"
+        }
+      }
+    },
+    "finance_lead": {
+      "id": "finance_lead",
+      "name": "Priya Shah",
+      "title": "Finance Lead (GL & Gate Approver)",
+      "role": "FinanceApprover",
+      "allowedWorkstreams": [
+        "WS-MKT",
+        "WS-COST",
+        "WS-INFRA",
+        "WS-MA"
+      ],
+      "explicitInitiativeIds": [
+        "INIT-MKT-01",
+        "INIT-MKT-02",
+        "INIT-MKT-03",
+        "INIT-COST-01",
+        "INIT-COST-02",
+        "INIT-COST-03",
+        "INIT-INFRA-01",
+        "INIT-INFRA-02",
+        "INIT-MA-01",
+        "INIT-MA-02"
+      ],
+      "canViewConfidential": true,
+      "canViewGlDetails": true,
+      "canEditAdminFields": false,
+      "canApproveGates": [
+        "Finance"
+      ],
+      "canPublishFlashReports": false,
+      "canConfirmMcpWrites": true,
+      "accessProvenance": {
+        "INIT-MKT-01": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-MKT-02": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-MKT-03": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-COST-01": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-COST-02": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-COST-03": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-INFRA-01": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-INFRA-02": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-MA-01": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        },
+        "INIT-MA-02": {
+          "accessLevel": "Approver",
+          "source": "Global Finance Approver role + GL Reporting Portal access"
+        }
+      }
+    },
+    "external_vendor": {
+      "id": "external_vendor",
+      "name": "Alex Rivera",
+      "title": "External Implementation Partner",
+      "role": "ExternalPartner",
+      "allowedWorkstreams": [],
+      "explicitInitiativeIds": [
+        "INIT-COST-03",
+        "INIT-INFRA-01"
+      ],
+      "canViewConfidential": false,
+      "canViewGlDetails": false,
+      "canEditAdminFields": false,
+      "canApproveGates": [],
+      "canPublishFlashReports": false,
+      "canConfirmMcpWrites": false,
+      "accessProvenance": {
+        "INIT-MKT-01": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-MKT-02": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-MKT-03": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-COST-01": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-COST-02": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-COST-03": {
+          "accessLevel": "Viewer",
+          "source": "Explicit vendor assignment on implementation workplan"
+        },
+        "INIT-INFRA-01": {
+          "accessLevel": "Viewer",
+          "source": "Explicit vendor assignment on implementation workplan"
+        },
+        "INIT-INFRA-02": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-MA-01": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        },
+        "INIT-MA-02": {
+          "accessLevel": "Denied",
+          "source": "Restricted external partner workspace (no confidential or cross-portfolio access)"
+        }
+      }
+    }
+  },
+  "initiatives": [
+    {
+      "id": "INIT-MKT-01",
+      "code": "PRJ-101",
+      "name": "Market Expansion \u2014 DACH Partner Rollout",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-MKT",
+      "workstreamName": "Market Expansion",
+      "owner": "Sarah Chen",
+      "stage": "Stage 3",
+      "daysInCurrentStage": 34,
+      "reportedRag": "Green",
+      "latestReviewComment": "DACH partner onboarding stalled on legal sign-off and Finance G3 review; Q1 launch date slipped 3 weeks with pipeline conversion below plan.",
+      "overdueReviewsCount": 2,
+      "q1VariancePct": -23.0,
+      "committedAnnualBenefitUsd": 9000000,
+      "capexPlanUsd": 1400000,
+      "capexActualUsd": 1720000,
+      "investmentUsd": 2400000,
+      "effortMonths": 8,
+      "irrPct": 26.4,
+      "paybackMonths": 18,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Investment Committee",
+      "stageEndDate": "2026-12-30",
+      "confidential": false
+    },
+    {
+      "id": "INIT-MKT-02",
+      "code": "PRJ-102",
+      "name": "Digital Channels OKR",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-MKT",
+      "workstreamName": "Market Expansion",
+      "owner": "Elena Rostova",
+      "stage": "Stage 2",
+      "daysInCurrentStage": 68,
+      "reportedRag": "Green",
+      "latestReviewComment": "An unlogged scope decision removed enterprise checkout migration, which contradicts the committed Q1 target.",
+      "overdueReviewsCount": 2,
+      "q1VariancePct": -16.0,
+      "committedAnnualBenefitUsd": 5200000,
+      "capexPlanUsd": 950000,
+      "capexActualUsd": 1080000,
+      "investmentUsd": 1450000,
+      "effortMonths": 6,
+      "irrPct": 21.0,
+      "paybackMonths": 20,
+      "hasBenefitSignoff": false,
+      "approvalTrackType": "Standard",
+      "stageEndDate": "2027-01-15",
+      "confidential": false
+    },
+    {
+      "id": "INIT-MKT-03",
+      "code": "PRJ-103",
+      "name": "EMEA Commercial Pricing Engine",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-MKT",
+      "workstreamName": "Market Expansion",
+      "owner": "Sarah Chen",
+      "stage": "Stage 4",
+      "daysInCurrentStage": 19,
+      "reportedRag": "Green",
+      "latestReviewComment": "List-price floors deployed across 14 EMEA territories; margin uplift tracking ahead of forecast.",
+      "overdueReviewsCount": 0,
+      "q1VariancePct": 4.2,
+      "committedAnnualBenefitUsd": 6800000,
+      "capexPlanUsd": 800000,
+      "capexActualUsd": 760000,
+      "investmentUsd": 1100000,
+      "effortMonths": 4,
+      "irrPct": 34.0,
+      "paybackMonths": 11,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Fast-Track",
+      "stageEndDate": "2027-02-01",
+      "confidential": true
+    },
+    {
+      "id": "INIT-COST-01",
+      "code": "PRJ-201",
+      "name": "Cost Optimization \u2014 Procurement Consolidation",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-COST",
+      "workstreamName": "Cost Optimization",
+      "owner": "David Park",
+      "stage": "Stage 3",
+      "daysInCurrentStage": 41,
+      "reportedRag": "Amber",
+      "latestReviewComment": "Forecast stands at $12.4M vs $12.0M savings target ($400K headroom), but three vendor KPIs lack owner-confirmed actuals since March and fit-out slip threatens $620K.",
+      "overdueReviewsCount": 1,
+      "q1VariancePct": -8.0,
+      "committedAnnualBenefitUsd": 12000000,
+      "capexPlanUsd": 1600000,
+      "capexActualUsd": 1840000,
+      "investmentUsd": 1850000,
+      "effortMonths": 9,
+      "irrPct": 28.5,
+      "paybackMonths": 15,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Standard",
+      "stageEndDate": "2027-01-20",
+      "confidential": false
+    },
+    {
+      "id": "INIT-COST-02",
+      "code": "PRJ-202",
+      "name": "Revenue Growth Platform",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-COST",
+      "workstreamName": "Cost Optimization",
+      "owner": "David Park",
+      "stage": "Stage 2",
+      "daysInCurrentStage": 64,
+      "reportedRag": "Green",
+      "latestReviewComment": "CRM licensing phase completed; monthly realization curve is slightly below plan while sales ops adoption stabilizes.",
+      "overdueReviewsCount": 1,
+      "q1VariancePct": -14.0,
+      "committedAnnualBenefitUsd": 2400000,
+      "capexPlanUsd": 720000,
+      "capexActualUsd": 790000,
+      "investmentUsd": 920000,
+      "effortMonths": 5,
+      "irrPct": 19.2,
+      "paybackMonths": 22,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Standard",
+      "stageEndDate": "2027-02-10",
+      "confidential": false,
+      "monthlyBenefits": [
+        {
+          "month": "2026-01",
+          "targetUsd": 200000,
+          "forecastUsd": 180000,
+          "actualUsd": 180000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-02",
+          "targetUsd": 200000,
+          "forecastUsd": 178000,
+          "actualUsd": 178000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-03",
+          "targetUsd": 200000,
+          "forecastUsd": 176000,
+          "actualUsd": 176000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-04",
+          "targetUsd": 200000,
+          "forecastUsd": 174000,
+          "actualUsd": 174000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-05",
+          "targetUsd": 200000,
+          "forecastUsd": 172000,
+          "actualUsd": 172000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-06",
+          "targetUsd": 200000,
+          "forecastUsd": 170000,
+          "actualUsd": 170000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-07",
+          "targetUsd": 200000,
+          "forecastUsd": 170000,
+          "actualUsd": 170000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-08",
+          "targetUsd": 200000,
+          "forecastUsd": 168000,
+          "actualUsd": 168000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-09",
+          "targetUsd": 200000,
+          "forecastUsd": 168000,
+          "actualUsd": 168000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-10",
+          "targetUsd": 200000,
+          "forecastUsd": 168000,
+          "actualUsd": 168000,
+          "lockState": "TimeLocked",
+          "lockReason": "Past period \u2014 time-locked (read-only)"
+        },
+        {
+          "month": "2026-11",
+          "targetUsd": 200000,
+          "forecastUsd": 170000,
+          "actualUsd": null,
+          "lockState": "Approved"
+        },
+        {
+          "month": "2026-12",
+          "targetUsd": 200000,
+          "forecastUsd": 170000,
+          "actualUsd": null,
+          "lockState": "Approved"
+        }
+      ]
+    },
+    {
+      "id": "INIT-COST-03",
+      "code": "PRJ-203",
+      "name": "Plant Automation Wave 2",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-COST",
+      "workstreamName": "Cost Optimization",
+      "owner": "David Park",
+      "stage": "Stage 4",
+      "daysInCurrentStage": 22,
+      "reportedRag": "Green",
+      "latestReviewComment": "Line-4 OEE sensors calibrated on schedule; scrap rate reduction confirmed by plant finance.",
+      "overdueReviewsCount": 0,
+      "q1VariancePct": 3.5,
+      "committedAnnualBenefitUsd": 4800000,
+      "capexPlanUsd": 2100000,
+      "capexActualUsd": 1980000,
+      "investmentUsd": 2100000,
+      "effortMonths": 7,
+      "irrPct": 24.5,
+      "paybackMonths": 16,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Standard",
+      "stageEndDate": "2027-03-01",
+      "confidential": false
+    },
+    {
+      "id": "INIT-INFRA-01",
+      "code": "PRJ-301",
+      "name": "Feeder Rebuild Plan",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-INFRA",
+      "workstreamName": "Infrastructure & Grid",
+      "owner": "Liam O'Connor",
+      "stage": "Stage 3",
+      "daysInCurrentStage": 29,
+      "reportedRag": "Amber",
+      "latestReviewComment": "Route survey on track, but Trenching & Fit-Out slipped 14 days against Oct 21 baseline due to municipal permit delay.",
+      "overdueReviewsCount": 0,
+      "q1VariancePct": -6.5,
+      "committedAnnualBenefitUsd": 5400000,
+      "capexPlanUsd": 3100000,
+      "capexActualUsd": 3450000,
+      "investmentUsd": 3100000,
+      "effortMonths": 11,
+      "irrPct": 22.0,
+      "paybackMonths": 19,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Investment Committee",
+      "stageEndDate": "2027-01-31",
+      "confidential": false
+    },
+    {
+      "id": "INIT-INFRA-02",
+      "code": "PRJ-302",
+      "name": "ERP & GL Unification (S/4HANA)",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-INFRA",
+      "workstreamName": "Infrastructure & Grid",
+      "owner": "Liam O'Connor",
+      "stage": "Stage 2",
+      "daysInCurrentStage": 62,
+      "reportedRag": "Amber",
+      "latestReviewComment": "Chart-of-accounts mapping across 12 GL codes complete; awaiting Stage 2 engineering capacity sign-off.",
+      "overdueReviewsCount": 1,
+      "q1VariancePct": -5.0,
+      "committedAnnualBenefitUsd": 6000000,
+      "capexPlanUsd": 2600000,
+      "capexActualUsd": 2510000,
+      "investmentUsd": 2600000,
+      "effortMonths": 12,
+      "irrPct": 20.4,
+      "paybackMonths": 23,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Investment Committee",
+      "stageEndDate": "2027-02-28",
+      "confidential": false
+    },
+    {
+      "id": "INIT-MA-01",
+      "code": "PRJ-401",
+      "name": "Project Horizon \u2014 Divestiture & Synergy Capture",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-MA",
+      "workstreamName": "M&A Synergy & Value Creation",
+      "owner": "Sarah Chen",
+      "stage": "Stage 3",
+      "daysInCurrentStage": 18,
+      "reportedRag": "Amber",
+      "latestReviewComment": "Confidential TSA exit plan tracking within tolerance; CFO & Investment Committee gate review scheduled.",
+      "overdueReviewsCount": 0,
+      "q1VariancePct": -3.0,
+      "committedAnnualBenefitUsd": 7000000,
+      "capexPlanUsd": 1500000,
+      "capexActualUsd": 1390000,
+      "investmentUsd": 4200000,
+      "effortMonths": 10,
+      "irrPct": 31.5,
+      "paybackMonths": 14,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Investment Committee",
+      "stageEndDate": "2027-03-15",
+      "confidential": true
+    },
+    {
+      "id": "INIT-MA-02",
+      "code": "PRJ-402",
+      "name": "Supplier Contract Renegotiation",
+      "portfolioId": "PORT-FY26",
+      "workstreamId": "WS-MA",
+      "workstreamName": "M&A Synergy & Value Creation",
+      "owner": "Sarah Chen",
+      "stage": "Stage 4",
+      "daysInCurrentStage": 15,
+      "reportedRag": "Green",
+      "latestReviewComment": "Contract CTR-409 renewal clauses aligned; SLA penalty recovery on track for Q4 close.",
+      "overdueReviewsCount": 0,
+      "q1VariancePct": 1.8,
+      "committedAnnualBenefitUsd": 4200000,
+      "capexPlanUsd": 450000,
+      "capexActualUsd": 420000,
+      "investmentUsd": 650000,
+      "effortMonths": 4,
+      "irrPct": 29.0,
+      "paybackMonths": 10,
+      "hasBenefitSignoff": true,
+      "approvalTrackType": "Fast-Track",
+      "stageEndDate": "2027-01-10",
+      "confidential": false
+    }
+  ],
+  "kpis": [
+    {
+      "id": "KPI-01",
+      "initiativeId": "INIT-MKT-01",
+      "workstreamId": "WS-MKT",
+      "name": "DACH Tier-1 Partner ARR",
+      "category": "Revenue Growth",
+      "glCode": "GL-4120",
+      "glAccountName": "Partner Channel Revenue",
+      "period": "FY26",
+      "planUsd": 2500000,
+      "realizedUsd": 1800000,
+      "confidence": 0.9,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-02",
+      "initiativeId": "INIT-MKT-01",
+      "workstreamId": "WS-MKT",
+      "name": "DACH Co-Sell Pipeline Conversion",
+      "category": "Revenue Growth",
+      "glCode": "GL-4120",
+      "glAccountName": "Partner Channel Revenue",
+      "period": "FY26",
+      "planUsd": 2000000,
+      "realizedUsd": 1400000,
+      "confidence": 0.85,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-03",
+      "initiativeId": "INIT-MKT-01",
+      "workstreamId": "WS-MKT",
+      "name": "Partner Enablement Onboarding Speed",
+      "category": "Revenue Growth",
+      "glCode": "GL-4110",
+      "glAccountName": "Enterprise SaaS Subscription Revenue",
+      "period": "FY26",
+      "planUsd": 1500000,
+      "realizedUsd": 1000000,
+      "confidence": 0.9,
+      "owner": "Marcus Vance",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-04",
+      "initiativeId": "INIT-MKT-01",
+      "workstreamId": "WS-MKT",
+      "name": "Enterprise Expansion Net Retention",
+      "category": "Revenue Growth",
+      "glCode": "GL-4110",
+      "glAccountName": "Enterprise SaaS Subscription Revenue",
+      "period": "FY26",
+      "planUsd": 1800000,
+      "realizedUsd": 1200000,
+      "confidence": 0.9,
+      "owner": "Marcus Vance",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "StageLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "KPI target locked at G2 Investment Case"
+    },
+    {
+      "id": "KPI-05",
+      "initiativeId": "INIT-MKT-01",
+      "workstreamId": "WS-MKT",
+      "name": "Regional Channel Rebate Recovery",
+      "category": "Revenue Growth",
+      "glCode": "GL-4120",
+      "glAccountName": "Partner Channel Revenue",
+      "period": "FY26",
+      "planUsd": 1200000,
+      "realizedUsd": 600000,
+      "confidence": 0.8,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-06",
+      "initiativeId": "INIT-MKT-02",
+      "workstreamId": "WS-MKT",
+      "name": "Self-Serve Checkout Margin Lift",
+      "category": "Revenue Growth",
+      "glCode": "GL-4210",
+      "glAccountName": "Digital Direct Margin",
+      "period": "FY26",
+      "planUsd": 1600000,
+      "realizedUsd": 1100000,
+      "confidence": 0.9,
+      "owner": "Elena Rostova",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-07",
+      "initiativeId": "INIT-MKT-02",
+      "workstreamId": "WS-MKT",
+      "name": "Digital Renewal Automation Uplift",
+      "category": "Revenue Growth",
+      "glCode": "GL-4210",
+      "glAccountName": "Digital Direct Margin",
+      "period": "FY26",
+      "planUsd": 1400000,
+      "realizedUsd": 1000000,
+      "confidence": 0.9,
+      "owner": "Elena Rostova",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-08",
+      "initiativeId": "INIT-MKT-02",
+      "workstreamId": "WS-MKT",
+      "name": "Inbound Conversion Funnel Yield",
+      "category": "Revenue Growth",
+      "glCode": "GL-4210",
+      "glAccountName": "Digital Direct Margin",
+      "period": "FY26",
+      "planUsd": 1200000,
+      "realizedUsd": 900000,
+      "confidence": 0.9,
+      "owner": "Elena Rostova",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-09",
+      "initiativeId": "INIT-MKT-02",
+      "workstreamId": "WS-MKT",
+      "name": "Digital Support Deflection Savings",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6310",
+      "glAccountName": "G&A Back-Office Efficiency",
+      "period": "FY26",
+      "planUsd": 1000000,
+      "realizedUsd": 700000,
+      "confidence": 0.9,
+      "owner": "Elena Rostova",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-10",
+      "initiativeId": "INIT-MKT-03",
+      "workstreamId": "WS-MKT",
+      "name": "EMEA Enterprise List-Price Realization",
+      "category": "Revenue Growth",
+      "glCode": "GL-4110",
+      "glAccountName": "Enterprise SaaS Subscription Revenue",
+      "period": "FY26",
+      "planUsd": 2200000,
+      "realizedUsd": 1600000,
+      "confidence": 0.95,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "StageLocked",
+      "direction": "higher_is_better",
+      "confidential": true,
+      "lockReason": "KPI target locked at G2 Investment Case"
+    },
+    {
+      "id": "KPI-11",
+      "initiativeId": "INIT-MKT-03",
+      "workstreamId": "WS-MKT",
+      "name": "Discount Corridor Floor Compliance",
+      "category": "Revenue Growth",
+      "glCode": "GL-4110",
+      "glAccountName": "Enterprise SaaS Subscription Revenue",
+      "period": "FY26",
+      "planUsd": 1800000,
+      "realizedUsd": 1400000,
+      "confidence": 0.95,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": true
+    },
+    {
+      "id": "KPI-12",
+      "initiativeId": "INIT-MKT-03",
+      "workstreamId": "WS-MKT",
+      "name": "Multi-Year Uplift Clause Capture",
+      "category": "Revenue Growth",
+      "glCode": "GL-4110",
+      "glAccountName": "Enterprise SaaS Subscription Revenue",
+      "period": "FY26",
+      "planUsd": 1500000,
+      "realizedUsd": 1100000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": true
+    },
+    {
+      "id": "KPI-13",
+      "initiativeId": "INIT-MKT-03",
+      "workstreamId": "WS-MKT",
+      "name": "Strategic Account Margin Protection",
+      "category": "Revenue Growth",
+      "glCode": "GL-4210",
+      "glAccountName": "Digital Direct Margin",
+      "period": "FY26",
+      "planUsd": 1300000,
+      "realizedUsd": 900000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": true,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-14",
+      "initiativeId": "INIT-COST-01",
+      "workstreamId": "WS-COST",
+      "name": "Raw Materials Tier-1 Rebate",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5110",
+      "glAccountName": "Direct Procurement COGS",
+      "period": "FY26",
+      "planUsd": 2400000,
+      "realizedUsd": 1600000,
+      "confidence": 0.8,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-03",
+      "ownerConfirmed": false,
+      "lockState": "Draft",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-15",
+      "initiativeId": "INIT-COST-01",
+      "workstreamId": "WS-COST",
+      "name": "Cross-Border Freight Consolidation",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5120",
+      "glAccountName": "Logistics & Freight Spend",
+      "period": "FY26",
+      "planUsd": 1800000,
+      "realizedUsd": 1200000,
+      "confidence": 0.75,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-03",
+      "ownerConfirmed": false,
+      "lockState": "Draft",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-16",
+      "initiativeId": "INIT-COST-01",
+      "workstreamId": "WS-COST",
+      "name": "Packaging Vendor Rationalization",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5110",
+      "glAccountName": "Direct Procurement COGS",
+      "period": "FY26",
+      "planUsd": 1500000,
+      "realizedUsd": 1000000,
+      "confidence": 0.75,
+      "owner": "Hannah Brooks",
+      "lastConfirmedMonth": "2026-03",
+      "ownerConfirmed": false,
+      "lockState": "Draft",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-17",
+      "initiativeId": "INIT-COST-01",
+      "workstreamId": "WS-COST",
+      "name": "Indirect MRO Spend Reduction",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5240",
+      "glAccountName": "Plant Manufacturing Overhead",
+      "period": "FY26",
+      "planUsd": 1600000,
+      "realizedUsd": 1200000,
+      "confidence": 0.95,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-18",
+      "initiativeId": "INIT-COST-01",
+      "workstreamId": "WS-COST",
+      "name": "Warehouse Lease Optimization",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5120",
+      "glAccountName": "Logistics & Freight Spend",
+      "period": "FY26",
+      "planUsd": 1400000,
+      "realizedUsd": 1100000,
+      "confidence": 0.95,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-19",
+      "initiativeId": "INIT-COST-01",
+      "workstreamId": "WS-COST",
+      "name": "Working Capital Payment Terms",
+      "category": "Working Capital",
+      "glCode": "GL-8120",
+      "glAccountName": "Working Capital & Inventory Carry",
+      "period": "FY26",
+      "planUsd": 1300000,
+      "realizedUsd": 1000000,
+      "confidence": 0.95,
+      "owner": "Hannah Brooks",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-20",
+      "initiativeId": "INIT-COST-02",
+      "workstreamId": "WS-COST",
+      "name": "Commercial Quote-to-Cash Savings",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6310",
+      "glAccountName": "G&A Back-Office Efficiency",
+      "period": "FY26",
+      "planUsd": 1000000,
+      "realizedUsd": 700000,
+      "confidence": 0.9,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-21",
+      "initiativeId": "INIT-COST-02",
+      "workstreamId": "WS-COST",
+      "name": "Sales Ops License Rationalization",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6140",
+      "glAccountName": "Enterprise Software Licensing",
+      "period": "FY26",
+      "planUsd": 800000,
+      "realizedUsd": 560000,
+      "confidence": 0.9,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-22",
+      "initiativeId": "INIT-COST-02",
+      "workstreamId": "WS-COST",
+      "name": "CRM Workflow Automation Efficiency",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6140",
+      "glAccountName": "Enterprise Software Licensing",
+      "period": "FY26",
+      "planUsd": 600000,
+      "realizedUsd": 440000,
+      "confidence": 0.9,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-23",
+      "initiativeId": "INIT-COST-02",
+      "workstreamId": "WS-COST",
+      "name": "Billing Leakage Recovery",
+      "category": "Working Capital",
+      "glCode": "GL-8120",
+      "glAccountName": "Working Capital & Inventory Carry",
+      "period": "FY26",
+      "planUsd": 1200000,
+      "realizedUsd": 800000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-24",
+      "initiativeId": "INIT-COST-03",
+      "workstreamId": "WS-COST",
+      "name": "Line-4 OEE Throughput Gain",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5240",
+      "glAccountName": "Plant Manufacturing Overhead",
+      "period": "FY26",
+      "planUsd": 1600000,
+      "realizedUsd": 1400000,
+      "confidence": 0.95,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-25",
+      "initiativeId": "INIT-COST-03",
+      "workstreamId": "WS-COST",
+      "name": "Scrap Rate Reduction Savings",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5240",
+      "glAccountName": "Plant Manufacturing Overhead",
+      "period": "FY26",
+      "planUsd": 1200000,
+      "realizedUsd": 1000000,
+      "confidence": 0.95,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-26",
+      "initiativeId": "INIT-COST-03",
+      "workstreamId": "WS-COST",
+      "name": "Preventive Maintenance Downtime Avoided",
+      "category": "CAPEX Efficiency",
+      "glCode": "GL-5240",
+      "glAccountName": "Plant Manufacturing Overhead",
+      "period": "FY26",
+      "planUsd": 1100000,
+      "realizedUsd": 900000,
+      "confidence": 0.95,
+      "owner": "Alex Rivera",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-27",
+      "initiativeId": "INIT-COST-03",
+      "workstreamId": "WS-COST",
+      "name": "Energy Peak-Load Shaving",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5240",
+      "glAccountName": "Plant Manufacturing Overhead",
+      "period": "FY26",
+      "planUsd": 900000,
+      "realizedUsd": 700000,
+      "confidence": 0.95,
+      "owner": "David Park",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-28",
+      "initiativeId": "INIT-INFRA-01",
+      "workstreamId": "WS-INFRA",
+      "name": "Feeder Outage Penalty Avoidance",
+      "category": "CAPEX Efficiency",
+      "glCode": "GL-6210",
+      "glAccountName": "Field Operations Labor",
+      "period": "FY26",
+      "planUsd": 1600000,
+      "realizedUsd": 1100000,
+      "confidence": 0.9,
+      "owner": "Liam O'Connor",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-29",
+      "initiativeId": "INIT-INFRA-01",
+      "workstreamId": "WS-INFRA",
+      "name": "Field Crew Dispatch Efficiency",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6210",
+      "glAccountName": "Field Operations Labor",
+      "period": "FY26",
+      "planUsd": 1300000,
+      "realizedUsd": 900000,
+      "confidence": 0.9,
+      "owner": "Liam O'Connor",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-30",
+      "initiativeId": "INIT-INFRA-01",
+      "workstreamId": "WS-INFRA",
+      "name": "Substation Trenching Capex Savings",
+      "category": "CAPEX Efficiency",
+      "glCode": "GL-6210",
+      "glAccountName": "Field Operations Labor",
+      "period": "FY26",
+      "planUsd": 1400000,
+      "realizedUsd": 800000,
+      "confidence": 0.85,
+      "owner": "Alex Rivera",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Draft",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-31",
+      "initiativeId": "INIT-INFRA-01",
+      "workstreamId": "WS-INFRA",
+      "name": "Spare Parts Buffer Optimization",
+      "category": "Working Capital",
+      "glCode": "GL-8120",
+      "glAccountName": "Working Capital & Inventory Carry",
+      "period": "FY26",
+      "planUsd": 1100000,
+      "realizedUsd": 800000,
+      "confidence": 0.9,
+      "owner": "Liam O'Connor",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-32",
+      "initiativeId": "INIT-INFRA-02",
+      "workstreamId": "WS-INFRA",
+      "name": "Legacy ERP Hosting Decommission",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6110",
+      "glAccountName": "IT Infrastructure & Cloud Ops",
+      "period": "FY26",
+      "planUsd": 2000000,
+      "realizedUsd": 1200000,
+      "confidence": 0.95,
+      "owner": "Liam O'Connor",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "StageLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "KPI target locked at G2 Investment Case"
+    },
+    {
+      "id": "KPI-33",
+      "initiativeId": "INIT-INFRA-02",
+      "workstreamId": "WS-INFRA",
+      "name": "Month-End Close Automation",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6310",
+      "glAccountName": "G&A Back-Office Efficiency",
+      "period": "FY26",
+      "planUsd": 1400000,
+      "realizedUsd": 900000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-34",
+      "initiativeId": "INIT-INFRA-02",
+      "workstreamId": "WS-INFRA",
+      "name": "Cloud Compute Right-Sizing",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6110",
+      "glAccountName": "IT Infrastructure & Cloud Ops",
+      "period": "FY26",
+      "planUsd": 1500000,
+      "realizedUsd": 1100000,
+      "confidence": 0.95,
+      "owner": "Liam O'Connor",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "TimeLocked",
+      "direction": "higher_is_better",
+      "confidential": false,
+      "lockReason": "Past period \u2014 time-locked (read-only)"
+    },
+    {
+      "id": "KPI-35",
+      "initiativeId": "INIT-INFRA-02",
+      "workstreamId": "WS-INFRA",
+      "name": "Intercompany Reconciliation Reduction",
+      "category": "Working Capital",
+      "glCode": "GL-6310",
+      "glAccountName": "G&A Back-Office Efficiency",
+      "period": "FY26",
+      "planUsd": 1100000,
+      "realizedUsd": 700000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-36",
+      "initiativeId": "INIT-MA-01",
+      "workstreamId": "WS-MA",
+      "name": "Combined SG&A Synergy Capture",
+      "category": "EBITDA Savings",
+      "glCode": "GL-7110",
+      "glAccountName": "M&A Synergy Capture Reserve",
+      "period": "FY26",
+      "planUsd": 2200000,
+      "realizedUsd": 2000000,
+      "confidence": 1.0,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "StageLocked",
+      "direction": "higher_is_better",
+      "confidential": true,
+      "lockReason": "KPI target locked at G2 Investment Case"
+    },
+    {
+      "id": "KPI-37",
+      "initiativeId": "INIT-MA-01",
+      "workstreamId": "WS-MA",
+      "name": "TSA Exit Cost Elimination",
+      "category": "EBITDA Savings",
+      "glCode": "GL-7110",
+      "glAccountName": "M&A Synergy Capture Reserve",
+      "period": "FY26",
+      "planUsd": 2200000,
+      "realizedUsd": 500000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": true
+    },
+    {
+      "id": "KPI-38",
+      "initiativeId": "INIT-MA-01",
+      "workstreamId": "WS-MA",
+      "name": "Duplicate SaaS Stack Retirement",
+      "category": "EBITDA Savings",
+      "glCode": "GL-6140",
+      "glAccountName": "Enterprise Software Licensing",
+      "period": "FY26",
+      "planUsd": 1600000,
+      "realizedUsd": 1000000,
+      "confidence": 0.95,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": true
+    },
+    {
+      "id": "KPI-39",
+      "initiativeId": "INIT-MA-02",
+      "workstreamId": "WS-MA",
+      "name": "Contract CTR-409 Volume Discount",
+      "category": "EBITDA Savings",
+      "glCode": "GL-5110",
+      "glAccountName": "Direct Procurement COGS",
+      "period": "FY26",
+      "planUsd": 1800000,
+      "realizedUsd": 1200000,
+      "confidence": 0.95,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-40",
+      "initiativeId": "INIT-MA-02",
+      "workstreamId": "WS-MA",
+      "name": "Tier-2 SLA Penalty Recovery",
+      "category": "EBITDA Savings",
+      "glCode": "GL-7110",
+      "glAccountName": "M&A Synergy Capture Reserve",
+      "period": "FY26",
+      "planUsd": 1200000,
+      "realizedUsd": 800000,
+      "confidence": 0.95,
+      "owner": "Sarah Chen",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    },
+    {
+      "id": "KPI-41",
+      "initiativeId": "INIT-MA-02",
+      "workstreamId": "WS-MA",
+      "name": "Contract Renewal Term Alignment",
+      "category": "Working Capital",
+      "glCode": "GL-8120",
+      "glAccountName": "Working Capital & Inventory Carry",
+      "period": "FY26",
+      "planUsd": 1200000,
+      "realizedUsd": 700000,
+      "confidence": 0.95,
+      "owner": "Priya Shah",
+      "lastConfirmedMonth": "2026-11",
+      "ownerConfirmed": true,
+      "lockState": "Approved",
+      "direction": "higher_is_better",
+      "confidential": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "GATE-MKT01-G3",
+      "initiativeId": "INIT-MKT-01",
+      "gateCode": "G3",
+      "gateName": "Execution Readiness",
+      "state": "Pending",
+      "submittedAt": "2026-12-01",
+      "daysPending": 12,
+      "slaDays": 5,
+      "lockedFieldsWhilePending": [
+        "stageEndDate",
+        "committedAnnualBenefitUsd",
+        "approvalTrackType"
+      ],
+      "approvers": [
+        {
+          "approverRole": "Finance",
+          "approverName": "Priya Shah",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Pending"
+        },
+        {
+          "approverRole": "Risk",
+          "approverName": "Jordan Lee",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Pending"
+        },
+        {
+          "approverRole": "CFO",
+          "approverName": "Claire Bennett",
+          "mode": "sequential",
+          "order": 2,
+          "status": "Pending",
+          "conditionalMinInvestmentUsd": 2000000
+        }
+      ],
+      "checklist": [
+        {
+          "id": "CHK-1",
+          "label": "IRR meets 18% investment hurdle",
+          "autoRule": {
+            "field": "irrPct",
+            "operator": ">=",
+            "threshold": 18
+          }
+        },
+        {
+          "id": "CHK-2",
+          "label": "Payback period <= 24 months",
+          "autoRule": {
+            "field": "paybackMonths",
+            "operator": "<=",
+            "threshold": 24
+          }
+        },
+        {
+          "id": "CHK-3",
+          "label": "Engineering capacity impact (>3 mo effort)",
+          "conditionalRule": {
+            "field": "effortMonths",
+            "operator": ">",
+            "threshold": 3
+          },
+          "manualPassed": true
+        },
+        {
+          "id": "CHK-4",
+          "label": "Partner legal sign-off uploaded",
+          "manualPassed": false
+        }
+      ],
+      "notes": [
+        {
+          "author": "Sarah Chen",
+          "timestamp": "2026-12-01T15:10:00Z",
+          "text": "Submitted G3 package with updated DACH legal redlines attached."
+        }
+      ]
+    },
+    {
+      "id": "GATE-MKT02-G2",
+      "initiativeId": "INIT-MKT-02",
+      "gateCode": "G2",
+      "gateName": "Investment Case",
+      "state": "Pending",
+      "submittedAt": "2026-12-12",
+      "daysPending": 7,
+      "slaDays": 5,
+      "lockedFieldsWhilePending": [
+        "stageEndDate",
+        "committedAnnualBenefitUsd"
+      ],
+      "approvers": [
+        {
+          "approverRole": "Finance",
+          "approverName": "Priya Shah",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Pending"
+        },
+        {
+          "approverRole": "PMO",
+          "approverName": "Sarah Chen",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Approved",
+          "decidedAt": "2026-12-14"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "CHK-5",
+          "label": "IRR meets 18% investment hurdle",
+          "autoRule": {
+            "field": "irrPct",
+            "operator": ">=",
+            "threshold": 18
+          }
+        },
+        {
+          "id": "CHK-6",
+          "label": "Finance benefit sign-off confirmed",
+          "autoRule": {
+            "field": "hasBenefitSignoff",
+            "operator": "==",
+            "threshold": true
+          }
+        },
+        {
+          "id": "CHK-7",
+          "label": "Engineering capacity impact (>3 mo effort)",
+          "conditionalRule": {
+            "field": "effortMonths",
+            "operator": ">",
+            "threshold": 3
+          },
+          "manualPassed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "GATE-COST03-G3",
+      "initiativeId": "INIT-COST-03",
+      "gateCode": "G3",
+      "gateName": "Execution Readiness",
+      "state": "Approved",
+      "submittedAt": "2026-11-10",
+      "daysPending": 0,
+      "slaDays": 5,
+      "lockedFieldsWhilePending": [
+        "stageEndDate"
+      ],
+      "approvers": [
+        {
+          "approverRole": "Finance",
+          "approverName": "Priya Shah",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Approved",
+          "decidedAt": "2026-11-12"
+        },
+        {
+          "approverRole": "PMO",
+          "approverName": "Sarah Chen",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Approved",
+          "decidedAt": "2026-11-12"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "CHK-8",
+          "label": "IRR meets 18% investment hurdle",
+          "autoRule": {
+            "field": "irrPct",
+            "operator": ">=",
+            "threshold": 18
+          }
+        },
+        {
+          "id": "CHK-9",
+          "label": "Payback period <= 24 months",
+          "autoRule": {
+            "field": "paybackMonths",
+            "operator": "<=",
+            "threshold": 24
+          }
+        }
+      ],
+      "notes": [
+        {
+          "author": "Priya Shah",
+          "timestamp": "2026-11-12T10:00:00Z",
+          "text": "Approved cleanly; IRR 24.5% and payback 16m auto-verified."
+        }
+      ]
+    },
+    {
+      "id": "GATE-MA01-G3",
+      "initiativeId": "INIT-MA-01",
+      "gateCode": "G3",
+      "gateName": "Execution Readiness",
+      "state": "Pending",
+      "submittedAt": "2026-12-18",
+      "daysPending": 4,
+      "slaDays": 5,
+      "lockedFieldsWhilePending": [
+        "stageEndDate",
+        "committedAnnualBenefitUsd",
+        "approvalTrackType"
+      ],
+      "approvers": [
+        {
+          "approverRole": "Finance",
+          "approverName": "Priya Shah",
+          "mode": "parallel",
+          "order": 1,
+          "status": "Approved",
+          "decidedAt": "2026-12-19"
+        },
+        {
+          "approverRole": "CFO",
+          "approverName": "Claire Bennett",
+          "mode": "sequential",
+          "order": 2,
+          "status": "Pending",
+          "conditionalMinInvestmentUsd": 2000000
+        }
+      ],
+      "checklist": [
+        {
+          "id": "CHK-10",
+          "label": "IRR meets 18% investment hurdle",
+          "autoRule": {
+            "field": "irrPct",
+            "operator": ">=",
+            "threshold": 18
+          }
+        },
+        {
+          "id": "CHK-11",
+          "label": "Payback period <= 24 months",
+          "autoRule": {
+            "field": "paybackMonths",
+            "operator": "<=",
+            "threshold": 24
+          }
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TSK-01",
+      "initiativeId": "INIT-INFRA-01",
+      "name": "Route Survey & Permits",
+      "owner": "Liam O'Connor",
+      "startDay": 10,
+      "durationDays": 14,
+      "progressPct": 100,
+      "status": "Closed",
+      "lagDays": 0,
+      "pinned": false,
+      "autoSchedule": true,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 10,
+          "durationDays": 14
+        },
+        {
+          "baselineId": "BL-2",
+          "label": "Nov 15 Re-Plan",
+          "signedOffDate": "2026-11-15",
+          "startDay": 10,
+          "durationDays": 14
+        }
+      ]
+    },
+    {
+      "id": "TSK-02",
+      "initiativeId": "INIT-INFRA-01",
+      "name": "Platform Architecture",
+      "owner": "Alex Rivera",
+      "startDay": 24,
+      "durationDays": 18,
+      "progressPct": 85,
+      "status": "In Progress",
+      "predecessorId": "TSK-01",
+      "lagDays": 0,
+      "pinned": false,
+      "autoSchedule": true,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 24,
+          "durationDays": 18
+        },
+        {
+          "baselineId": "BL-2",
+          "label": "Nov 15 Re-Plan",
+          "signedOffDate": "2026-11-15",
+          "startDay": 24,
+          "durationDays": 18
+        }
+      ]
+    },
+    {
+      "id": "TSK-03",
+      "initiativeId": "INIT-INFRA-01",
+      "name": "Core Feature Build",
+      "owner": "Alex Rivera",
+      "startDay": 44,
+      "durationDays": 21,
+      "progressPct": 45,
+      "status": "In Progress",
+      "predecessorId": "TSK-02",
+      "lagDays": 2,
+      "pinned": false,
+      "autoSchedule": true,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 44,
+          "durationDays": 21
+        },
+        {
+          "baselineId": "BL-2",
+          "label": "Nov 15 Re-Plan",
+          "signedOffDate": "2026-11-15",
+          "startDay": 44,
+          "durationDays": 21
+        }
+      ]
+    },
+    {
+      "id": "TSK-04",
+      "initiativeId": "INIT-INFRA-01",
+      "name": "Trenching & Fit-Out",
+      "owner": "Liam O'Connor",
+      "startDay": 79,
+      "durationDays": 20,
+      "progressPct": 25,
+      "status": "Blocked",
+      "predecessorId": "TSK-03",
+      "lagDays": 0,
+      "pinned": false,
+      "autoSchedule": true,
+      "slipSensitivityUsd": -620000,
+      "slipThresholdDay": 72,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 65,
+          "durationDays": 20
+        },
+        {
+          "baselineId": "BL-2",
+          "label": "Nov 15 Re-Plan",
+          "signedOffDate": "2026-11-15",
+          "startDay": 72,
+          "durationDays": 20
+        },
+        {
+          "baselineId": "BL-3",
+          "label": "Dec 10 Revised",
+          "signedOffDate": "2026-12-10",
+          "startDay": 79,
+          "durationDays": 20
+        }
+      ]
+    },
+    {
+      "id": "TSK-05",
+      "initiativeId": "INIT-INFRA-01",
+      "name": "Platform Go-Live (Pinned Milestone)",
+      "owner": "Liam O'Connor",
+      "startDay": 105,
+      "durationDays": 1,
+      "progressPct": 0,
+      "status": "Open",
+      "predecessorId": "TSK-04",
+      "lagDays": 0,
+      "pinned": true,
+      "autoSchedule": true,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 105,
+          "durationDays": 1
+        }
+      ]
+    },
+    {
+      "id": "TSK-06",
+      "initiativeId": "INIT-COST-01",
+      "name": "Supplier Fit-Out & Stock Move",
+      "owner": "David Park",
+      "startDay": 68,
+      "durationDays": 21,
+      "progressPct": 40,
+      "status": "Blocked",
+      "lagDays": 0,
+      "pinned": false,
+      "autoSchedule": true,
+      "slipSensitivityUsd": -620000,
+      "slipThresholdDay": 54,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 26,
+          "durationDays": 21
+        },
+        {
+          "baselineId": "BL-2",
+          "label": "Nov 15 Re-Plan",
+          "signedOffDate": "2026-11-15",
+          "startDay": 54,
+          "durationDays": 21
+        }
+      ]
+    },
+    {
+      "id": "TSK-07",
+      "initiativeId": "INIT-COST-01",
+      "name": "Rebate Verification Close",
+      "owner": "Hannah Brooks",
+      "startDay": 91,
+      "durationDays": 10,
+      "progressPct": 10,
+      "status": "Open",
+      "predecessorId": "TSK-06",
+      "lagDays": 2,
+      "pinned": false,
+      "autoSchedule": true,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 49,
+          "durationDays": 10
+        }
+      ]
+    },
+    {
+      "id": "TSK-08",
+      "initiativeId": "INIT-MKT-01",
+      "name": "DACH Partner Legal Onboarding",
+      "owner": "Sarah Chen",
+      "startDay": 48,
+      "durationDays": 20,
+      "progressPct": 50,
+      "status": "Blocked",
+      "lagDays": 0,
+      "pinned": false,
+      "autoSchedule": true,
+      "slipSensitivityUsd": -850000,
+      "slipThresholdDay": 34,
+      "baselines": [
+        {
+          "baselineId": "BL-1",
+          "label": "Oct 21 Sign-Off",
+          "signedOffDate": "2026-10-21",
+          "startDay": 27,
+          "durationDays": 20
+        }
+      ]
+    }
+  ],
+  "risksAndIssues": [
+    {
+      "id": "RSK-01",
+      "initiativeId": "INIT-MKT-01",
+      "kind": "Risk",
+      "title": "DACH Partner Legal Sign-Off Delay",
+      "description": "Local data-residency addendum still under external counsel review, delaying partner go-live by 3 weeks.",
+      "owner": "Sarah Chen",
+      "likelihood": 5,
+      "impact": 4,
+      "score": 20,
+      "status": "Open"
+    },
+    {
+      "id": "RSK-02",
+      "initiativeId": "INIT-COST-01",
+      "kind": "Risk",
+      "title": "Warehouse Fit-Out Slip Erodes $400K Savings Headroom",
+      "description": "If fit-out slips another 2 weeks, $620K of FY26 savings slips into FY27, breaching the $12.0M target.",
+      "owner": "David Park",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "status": "Open"
+    },
+    {
+      "id": "RSK-03",
+      "initiativeId": "INIT-INFRA-01",
+      "kind": "Risk",
+      "title": "Municipal Trenching Permit Contention",
+      "description": "Utility corridor permit queue pushed Trenching & Fit-Out 14 days past baseline BL-1.",
+      "owner": "Liam O'Connor",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "status": "Mitigating"
+    },
+    {
+      "id": "ISS-01",
+      "initiativeId": "INIT-MKT-02",
+      "kind": "Issue",
+      "title": "Unlogged Scope Removal on Checkout Migration",
+      "description": "Scope trimmed without change-control gate approval, contradicting committed Q1 Digital Channels OKR.",
+      "owner": "Elena Rostova",
+      "likelihood": 5,
+      "impact": 4,
+      "score": 20,
+      "status": "Open"
+    }
+  ],
+  "customObjects": [
+    {
+      "id": "CTR-409",
+      "objectType": "Contract",
+      "name": "Nordic Logistics Master Supply Agreement",
+      "attributes": {
+        "customer": "Nordic Logistics GmbH",
+        "annualValueUsd": 4800000,
+        "renewalQuarter": "Q1 FY27",
+        "clauseRisk": "Volume commitment breach if fit-out slips"
+      },
+      "linkedInitiativeIds": [
+        "INIT-COST-01",
+        "INIT-MA-02"
+      ],
+      "atRiskThisQuarter": true
+    },
+    {
+      "id": "CTR-512",
+      "objectType": "Contract",
+      "name": "DACH Reseller Distribution Agreement",
+      "attributes": {
+        "customer": "Rheinland Partners AG",
+        "annualValueUsd": 6200000,
+        "renewalQuarter": "Q1 FY27",
+        "clauseRisk": "Launch SLA tied to G3 Execution Readiness"
+      },
+      "linkedInitiativeIds": [
+        "INIT-MKT-01"
+      ],
+      "atRiskThisQuarter": true
+    },
+    {
+      "id": "PLT-TOR-01",
+      "objectType": "Plant",
+      "name": "Toronto North Assembly Facility",
+      "attributes": {
+        "region": "North America",
+        "utilizationPct": 88,
+        "automationWave": 2
+      },
+      "linkedInitiativeIds": [
+        "INIT-COST-03",
+        "INIT-INFRA-01"
+      ],
+      "atRiskThisQuarter": false
+    },
+    {
+      "id": "BEN-901",
+      "objectType": "Benefit",
+      "name": "FY26 Consolidated Procurement EBITDA Lever",
+      "attributes": {
+        "type": "Cost Reduction",
+        "expectedValueUsd": 12400000,
+        "realizationDate": "2026-12-31",
+        "confidence": "Medium"
+      },
+      "linkedInitiativeIds": [
+        "INIT-COST-01"
+      ],
+      "atRiskThisQuarter": true
+    }
+  ],
+  "playbook": [
+    {
+      "id": "PB-G1",
+      "title": "Gate 1 \u2014 Strategic Alignment & Intake",
+      "section": "Stage Gate Governance",
+      "gateCode": "G1",
+      "content": "Gate 1 validates that a proposed initiative links to a parent strategic objective, names an executive sponsor, and includes an initial benefit hypothesis before scoping begins."
+    },
+    {
+      "id": "PB-G2",
+      "title": "Gate 2 \u2014 Investment Case Review Scope",
+      "section": "Stage Gate Governance",
+      "gateCode": "G2",
+      "content": "Gate 2 examines the complete business case: IRR must be at least 18%, payback period must be 24 months or less, Finance must confirm benefit baseline sign-off, and initiatives exceeding 3 months of effort require an engineering capacity impact review. Investments of $2M or more route sequentially to the CFO after parallel Finance and PMO review."
+    },
+    {
+      "id": "PB-G3",
+      "title": "Gate 3 \u2014 Execution Readiness & Field Locking",
+      "section": "Stage Gate Governance",
+      "gateCode": "G3",
+      "content": "Gate 3 verifies workplan baselines, legal and partner sign-offs, and risk mitigation plans before capital release. Finance and Risk review in parallel within a 5-day SLA. While Gate 3 is pending approval, stageEndDate, committedAnnualBenefitUsd, and approvalTrackType are locked read-only so no values change mid-decision."
+    },
+    {
+      "id": "PB-G4",
+      "title": "Gate 4 \u2014 Benefits Realization & Closure Eligibility",
+      "section": "Stage Gate Governance",
+      "gateCode": "G4",
+      "content": "An initiative is eligible to submit for Gate 4 closure only when all critical tasks are closed, realized KPI actuals are owner-confirmed and mapped to valid General Ledger (GL) codes, and Finance has locked the final benefit period."
+    },
+    {
+      "id": "PB-RAG",
+      "title": "RAG Status Contradiction & Review Cadence Policy",
+      "section": "Execution Governance",
+      "content": "Project leads must submit weekly RAG health reviews. A Green rating is invalid whenever Q1 KPI variance is worse than -15%, two or more RAG reviews are overdue, a stage gate exceeds its 5-day SLA, or review commentary cites unlogged scope cuts or stalled dependencies."
+    },
+    {
+      "id": "PB-KPI",
+      "title": "KPI Locking, GL-Code Tracing & Confidence Scoring",
+      "section": "Benefits Realization",
+      "content": "KPI values move through Draft, Approved, and Locked states. Closed monthly actuals are time-locked read-only, and approved business-case targets stage-lock at Gate 2. Every financial benefit must trace to a General Ledger (GL) code and carry a risk-adjusted confidence score for P&L reporting."
+    },
+    {
+      "id": "PB-MCP",
+      "title": "Harmony AI Zero-Data-Exposure & Governed MCP Policy",
+      "section": "AI Governance & Security",
+      "content": "Customer row data never passes through the AI model during reporting queries: Harmony writes the SQL or visualization recipe from schema metadata only, and Conductor's engine executes it under the caller's RBAC and row-level security permissions. External AI assistants over MCP (Claude, ChatGPT, Microsoft Copilot) inherit caller permissions, queue all flash reports strictly as DRAFT, and require human confirmation before triggering approval nudges or bulk mutations."
+    },
+    {
+      "id": "PB-TIMELINE",
+      "title": "Baseline Snapshots, Auto-Scheduling & Task Pinning",
+      "section": "Workplan Management",
+      "content": "Teams may save up to three named baseline snapshots to compare schedule slip against signed-off plans. Moving a predecessor task automatically shifts linked successors while preserving duration and lag days, except pinned milestones which never move automatically."
+    },
+    {
+      "id": "PB-RISK",
+      "title": "Risk Scoring & Risk-to-Issue Conversion Standard",
+      "section": "RAID Governance",
+      "content": "Risk score equals likelihood multiplied by impact (1 to 25 scale). Scores of 20 or higher require Steering Committee escalation. When a risk materializes, owners convert it to an Issue in one step, retiring the source risk while preserving a permanent back-link."
+    },
+    {
+      "id": "PB-RBAC",
+      "title": "Role-Based Access Control & Field Permissions",
+      "section": "Access & Security",
+      "content": "Conductor enforces single-tenant isolation, row-level security per workstream and confidential flag, and role-based field permissions. Only Admins may edit approvalTrackType; Project Owners and Workstream Leads see it locked read-only. External partners cannot view confidential M&A initiatives or GL P&L margins and cannot execute MCP write actions."
+    }
+  ],
+  "flashReports": [],
+  "auditLog": [
+    {
+      "id": "AUD-0001",
+      "timestamp": "2026-12-22T08:00:00Z",
+      "actor": "director",
+      "actorName": "Sarah Chen",
+      "channel": "ConductorUI",
+      "action": "governance_scan",
+      "targetId": "PORT-FY26",
+      "outcome": "ALLOWED",
+      "detail": "Scheduled Monday 07:00 governance digest & Harmony execution-drift scan completed."
+    }
+  ]
+}
