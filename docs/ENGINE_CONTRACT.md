@@ -60,8 +60,9 @@ Deterministically computes `recommendedRag`:
 ## 6. KPI Lock Enforcement (`attemptKpiUpdate(state, personaId, kpiId, newRealizedUsd)`)
 - Rejects updates if `kpi.lockState === 'TimeLocked'` (`"Past period — time-locked (read-only)"`) or `'StageLocked'` (`"KPI target locked at stage gate"`) or if persona lacks edit rights.
 
-## 7. Zero-Data-Exposure Recipe Compiler & Chart-Pairing Guard (`compileAndRunRecipe(state, personaId, queryText, requestedChartType?)`)
-- Compiles plain-language query into one of 6 deterministic `RecipeSpec` intents using ONLY schema metadata (`customerRowsSentToModel: 0`, `piiFieldsSentToModel: 0`).
+## 7. Fixed Recipes & Chart-Pairing Guard (`compileAndRunRecipe(state, personaId, queryText, requestedChartType?)`)
+- Matches a plain-language question by keyword to one of 6 fixed `RecipeSpec` intents. No model is called, so `customerRowsSentToModel` and `piiFieldsSentToModel` are constants of `0`. `sqlRecipe` is display text, and the rows come from the equivalent filters in code.
+- **Unmatched questions** return `ok: false` with an explanation and never fall back to another recipe.
 - **SQL Injection / Write Guard**: Any query containing DML/DDL keywords (`DROP`, `DELETE`, `UPDATE`, `INSERT`, `ALTER`, `TRUNCATE`, `;--`) is rejected with a safe read-only guardrail error (never executes mutation SQL!).
 - **Chart-Pairing Guard**:
   - `pie` chart is REJECTED if dataset contains negative numbers (like CAPEX variance) or >6 categories or time-series/trace rows → coerced to `bar` or `table` with `chartGuardRejected: true` and explicit explanation.

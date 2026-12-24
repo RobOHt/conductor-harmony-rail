@@ -1031,7 +1031,7 @@ export function attemptKpiUpdate(
 }
 
 // ============================================================================
-// 7. Zero-Data-Exposure Recipe Compiler & Chart-Pairing Guard
+// 7. Fixed Recipes (matched by keyword, no model call) & Chart-Pairing Guard
 // ============================================================================
 
 const SQL_INJECTION_PATTERNS = [
@@ -1047,7 +1047,11 @@ function hasSqlWriteOrInjection(queryText: string): boolean {
   return SQL_INJECTION_PATTERNS.some((re) => re.test(queryText));
 }
 
-function classifyRecipeIntent(queryText: string): RecipeSpec['intent'] {
+const NO_RECIPE_MESSAGE =
+  'No recipe in this sandbox fits that question, so nothing was run. It covers CAPEX variance past Gate 3, FY26 benefits by GL code, at risk contracts, Q1 target risk, Stage 2 aging and one calculated field.';
+
+// Returns null when no recipe covers the question, so the caller refuses instead of answering a different one.
+function classifyRecipeIntent(queryText: string): RecipeSpec['intent'] | null {
   const q = queryText.toLowerCase();
   if (
     q.includes('formula') ||
@@ -1075,14 +1079,24 @@ function classifyRecipeIntent(queryText: string): RecipeSpec['intent'] {
   }
   if (
     q.includes('stage 2') ||
-    q.includes('aging') ||
+    /\baging\b/.test(q) ||
     q.includes('60 days') ||
     q.includes('60d') ||
     q.includes('stalled')
   ) {
     return 'stage2_aging_initiatives';
   }
-  return 'q1_target_risk_initiatives';
+  if (
+    /\bq1\b/.test(q) ||
+    q.includes('at risk') ||
+    q.includes('at-risk') ||
+    q.includes('off track') ||
+    q.includes('missing target') ||
+    q.includes('missed target')
+  ) {
+    return 'q1_target_risk_initiatives';
+  }
+  return null;
 }
 
 export function compileAndRunRecipe(
@@ -1108,6 +1122,9 @@ export function compileAndRunRecipe(
   }
 
   const intent = classifyRecipeIntent(trimmed);
+  if (intent === null) {
+    return { ok: false, error: NO_RECIPE_MESSAGE };
+  }
   const visibleInits = getVisibleInitiatives(state, personaId);
   const visibleInitIds = new Set(visibleInits.map((i) => i.id));
   const visibleKpis = getVisibleKpis(state, personaId);
@@ -1429,7 +1446,7 @@ export function compileAndRunRecipe(
       customerRowsSentToModel: 0,
       piiFieldsSentToModel: 0,
       policyNote:
-        'Zero customer rows or PII sent to AI model. Recipe compiled from schema metadata and executed locally under caller RBAC/RLS.',
+        'No model is called in this sandbox. The question is matched by keyword to a fixed recipe, and its filters run in code under the caller RBAC and row level security.',
     },
   };
 
@@ -2687,7 +2704,7 @@ export function getRecipePresets(): RecipePreset[] {
       label: 'CAPEX Variance Past G3',
       query: 'Show CAPEX variance across initiatives past G3',
       defaultChart: 'bar',
-      description: 'Tests zero-data-exposure recipe compilation and negative-value pie chart guard.',
+      description: 'Shows the guard that swaps a pie chart for bars when values go negative.',
     },
     {
       id: 'preset-gl-trace',
@@ -2722,7 +2739,7 @@ export function getRecipePresets(): RecipePreset[] {
       label: 'Calculated Field Formula',
       query: 'Create calculated field formula for CAPEX utilization and Stage 2 SLA flag',
       defaultChart: 'table',
-      description: 'Generates a governed formula expression without exposing row data to the AI model.',
+      description: 'Evaluates one fixed calculated field over the initiatives the caller can see.',
     },
   ];
 }

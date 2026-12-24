@@ -99,6 +99,12 @@ function formatShortNumber(col: string, val: number): string {
   return `${val}`;
 }
 
+function blockedTitle(error?: string): string {
+  if (error?.startsWith('Access denied')) return 'Blocked by the access rules:';
+  if (error?.startsWith('No recipe')) return 'No matching recipe:';
+  return 'Read-Only Recipe Guardrail Blocked Mutation:';
+}
+
 function renderSqlDiff(prevSql: string, nextSql: string) {
   const prevLines = prevSql.split('\n');
   const nextLines = nextSql.split('\n');
@@ -363,15 +369,16 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
       {/* Page Header */}
       <div className="page-header">
         <div>
-          <h1 className="page-title">Zero-Data-Exposure Recipe Compiler &amp; Governance Playbook</h1>
+          <h1 className="page-title">Recipes Under Caller Permissions &amp; Governance Playbook</h1>
           <p className="page-subtitle">
-            Exhibit 9 Architecture: Harmony compiles schema-only SQL recipes; Conductor executes
-            under caller RBAC &amp; Row-Level Security.
+            Follows Exhibit 9 of the Harmony post. In Conductor a model writes the recipe. Here a
+            question is matched by keyword to one of six fixed recipes, then filtered by what the
+            caller may see.
           </p>
         </div>
         <div className="header-badges">
           <span className="pill pill-green">
-            <ShieldCheck size={12} /> 0 Customer Rows Sent to LLM
+            <ShieldCheck size={12} /> No Model Call in This Sandbox
           </span>
           <span className="pill pill-plum">
             Executing as: {persona.name} ({persona.role})
@@ -491,7 +498,7 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
             >
               <ShieldAlert size={17} style={{ flexShrink: 0, marginTop: 1 }} />
               <div>
-                <strong>Read-Only Recipe Guardrail Blocked Mutation:</strong>{' '}
+                <strong>{blockedTitle(execution.error)}</strong>{' '}
                 {execution.error}
               </div>
             </div>
@@ -508,7 +515,7 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
               <div className="card-header">
                 <h2 className="card-title">
                   <span className="stage-badge">02</span>
-                  Harmony Compiled Recipe
+                  Matched Recipe
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span className="pill pill-slate mono">
@@ -528,7 +535,7 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
                 </div>
               </div>
               <div className="card-body">
-                {/* Bold Green Data-Safety Proof Banner */}
+                {/* What the recipe is allowed to know, and what this sandbox leaves out */}
                 <div
                   className="callout callout-green"
                   style={{ marginBottom: 12 }}
@@ -536,11 +543,7 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
                 >
                   <ShieldCheck size={17} style={{ flexShrink: 0, marginTop: 1 }} />
                   <div>
-                    <strong>
-                      {result.recipe.llmPromptPayload.customerRowsSentToModel} Customer Rows Sent to
-                      LLM · {result.recipe.llmPromptPayload.piiFieldsSentToModel} PII Fields Exposed
-                      · Schema Metadata Only
-                    </strong>
+                    <strong>The recipe uses schema fields only</strong>
                     <div style={{ fontSize: 11.8, marginTop: 3 }}>
                       {result.recipe.llmPromptPayload.policyNote}
                     </div>
@@ -605,6 +608,10 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
                     {result.recipe.sqlRecipe}
                   </pre>
                 )}
+                <div style={{ fontSize: 11.8, marginTop: 8, color: 'var(--ink-500)' }} data-testid="sql-note">
+                  This SQL is shown for reading. The sandbox filters the sample data in code and does
+                  not run it against a database.
+                </div>
               </div>
             </div>
 
@@ -613,7 +620,7 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
               <div className="card-header">
                 <h2 className="card-title">
                   <span className="stage-badge">03</span>
-                  Conductor Engine (RBAC + RLS)
+                  Sandbox Engine (RBAC + RLS)
                 </h2>
                 <button
                   type="button"
@@ -815,7 +822,7 @@ export const RecipeRbacView: React.FC<RecipeRbacViewProps> = ({
                   <div className="callout callout-amber" data-testid="chart-guard-banner">
                     <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
                     <div>
-                      <strong>Server-Side Chart-Pairing Guardrail Triggered:</strong>{' '}
+                      <strong>Chart-Pairing Guardrail Triggered:</strong>{' '}
                       {result.recipe.chartGuardMessage}
                     </div>
                   </div>

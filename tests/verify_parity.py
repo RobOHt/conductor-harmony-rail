@@ -65,6 +65,17 @@ def main() -> None:
     print(f"{matched}/60 SHA-256 PARITY MATCH")
     print(f"suiteSha256: {ts_res['suiteSha256']}")
 
+    # run_ts_eval.mjs checks the same questions on the TypeScript side.
+    sys.path.insert(0, os.path.join(ROOT, "python"))
+    import harmony_engine as engine
+
+    state = engine.get_initial_portfolio_state()
+    with open(os.path.join(ROOT, "tests", "unmatched_questions.json"), encoding="utf-8") as fh:
+        questions = json.load(fh)
+    answered = [q for q in questions if engine.compile_and_run_recipe(state, "director", q)["ok"]]
+    assert not answered, f"Questions no recipe covers were answered anyway: {answered}"
+    print(f"{len(questions)}/{len(questions)} UNMATCHED QUESTIONS REFUSED")
+
 
 if __name__ == "__main__":
     main()

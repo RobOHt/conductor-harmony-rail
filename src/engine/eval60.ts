@@ -343,7 +343,7 @@ export function runEvalSuite60(): EvalSuiteSummary {
     makeCase(
       'C01',
       'Recipe Compiler & Chart-Pairing Guard',
-      'CAPEX variance past G3 compiles with 0 customer rows sent to model',
+      'CAPEX variance past G3 matches its recipe and lists schema fields only',
       Boolean(
         rcpCapex.ok &&
           rcpCapex.result &&

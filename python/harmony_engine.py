@@ -1048,7 +1048,7 @@ def attempt_kpi_update(
 
 
 # ============================================================================
-# 7. Zero-Data-Exposure Recipe Compiler & Chart-Pairing Guard
+# 7. Fixed Recipes (matched by keyword, no model call) & Chart-Pairing Guard
 # ============================================================================
 
 
@@ -1056,7 +1056,14 @@ def _has_sql_write_or_injection(query_text: str) -> bool:
     return any(p.search(query_text) is not None for p in SQL_INJECTION_PATTERNS)
 
 
-def _classify_recipe_intent(query_text: str) -> str:
+NO_RECIPE_MESSAGE = (
+    "No recipe in this sandbox fits that question, so nothing was run. It covers CAPEX variance past Gate 3, "
+    "FY26 benefits by GL code, at risk contracts, Q1 target risk, Stage 2 aging and one calculated field."
+)
+
+
+def _classify_recipe_intent(query_text: str) -> Optional[str]:
+    """Return None when no recipe covers the question, so the caller refuses instead of answering a different one."""
     q = query_text.lower()
     if any(k in q for k in ("formula", "calculated field", "custom field", "expression")):
         return "calculated_field_formula"
@@ -1066,9 +1073,13 @@ def _classify_recipe_intent(query_text: str) -> str:
         return "fy26_benefits_gl_trace"
     if any(k in q for k in ("contract", "ctr-", "custom object")):
         return "at_risk_contracts_quarter"
-    if any(k in q for k in ("stage 2", "aging", "60 days", "60d", "stalled")):
+    if any(k in q for k in ("stage 2", "60 days", "60d", "stalled")) or re.search(r"\baging\b", q):
         return "stage2_aging_initiatives"
-    return "q1_target_risk_initiatives"
+    if any(k in q for k in ("at risk", "at-risk", "off track", "missing target", "missed target")) or re.search(
+        r"\bq1\b", q
+    ):
+        return "q1_target_risk_initiatives"
+    return None
 
 
 def compile_and_run_recipe(
@@ -1093,6 +1104,8 @@ def compile_and_run_recipe(
         }
 
     intent = _classify_recipe_intent(trimmed)
+    if intent is None:
+        return {"ok": False, "error": NO_RECIPE_MESSAGE}
     visible_inits = get_visible_initiatives(state, persona_id)
     visible_init_ids = {i["id"] for i in visible_inits}
     visible_kpis = get_visible_kpis(state, persona_id)
@@ -1467,8 +1480,8 @@ def compile_and_run_recipe(
             "customerRowsSentToModel": 0,
             "piiFieldsSentToModel": 0,
             "policyNote": (
-                "Zero customer rows or PII sent to AI model. Recipe compiled from schema metadata "
-                "and executed locally under caller RBAC/RLS."
+                "No model is called in this sandbox. The question is matched by keyword to a fixed recipe, "
+                "and its filters run in code under the caller RBAC and row level security."
             ),
         },
     }
@@ -3014,7 +3027,7 @@ def run_eval_suite_60() -> Dict[str, Any]:
         _make_case(
             "C01",
             "Recipe Compiler & Chart-Pairing Guard",
-            "CAPEX variance past G3 compiles with 0 customer rows sent to model",
+            "CAPEX variance past G3 matches its recipe and lists schema fields only",
             bool(
                 rcp_capex["ok"]
                 and res_capex

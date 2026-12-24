@@ -1,6 +1,6 @@
 # Conductor Harmony Rail
 
-Live interactive sandbox and verification workbench for **Conductor Modern's Harmony AI layer**, **Zero-Data-Exposure Recipe Compiler**, and **Governed MCP Server** (built for Sensei Labs' Conductor strategy execution platform).
+An unofficial, interactive sandbox of the recipe, permission and MCP flow that Sensei Labs describes for Harmony, the AI layer in Conductor. It runs on sample data with deterministic rules and calls no language model.
 
 **Live Demo:** https://roboht.github.io/conductor-harmony-rail/
 
@@ -16,8 +16,8 @@ Exploring `getconductor.com` and `app.getconductor.com` shows a clear technical 
    - Runs deterministic contradiction and drift detection over a Transformation FY26 digital twin (`10` initiatives, `41` GL-tagged KPIs across `12` GL codes totaling `$61.0M` plan / `$42.0M` realized / `$38.4M` risk-adjusted, `4` workstreams, and custom `Contract` / `Plant` / `Benefit` objects).
    - Catches Green-washing RAG contradictions (`Market Expansion` rated Green while `-23%` vs Q1 target and G3 held 12 days overdue), monthly benefit rollup shortfalls (`Revenue Growth Platform` `$2.064M` vs `$2.40M` committed, `-14.0%`), cross-workstream dependency slips (`-$620K` savings risk against `$400K` headroom), Stage 2 aging patterns (`>60` days), and stale unconfirmed Cost Optimization KPIs since March.
    - Drafts editable Project Health Reviews with deterministic RAG recommendations and queues 1-page SteerCo Flash Reports strictly as `DRAFT` until an authorized Director publishes them.
-2. **Zero-Data-Exposure Recipe Compiler & RBAC Lab (Exhibit 9 Live + Harmony Explain):**
-   - Compiles plain-language portfolio queries and calculated-field formulas into parameterized read-only SQL recipes using only schema metadata (`0` customer rows and `0` PII fields sent to the model), with a SQL write-injection guardrail, Report Compare v1 vs v2 diff, and server-side Chart-Pairing Validator (rejecting unsafe pie charts on negative CAPEX variance).
+2. **Recipe & RBAC Lab (follows Exhibit 9, plus Harmony Explain):**
+   - Matches a question by keyword to one of six fixed, read-only SQL recipes and refuses questions none of them covers. In Conductor a model writes the recipe, and here no model is called. The SQL is shown for reading while the same filters run in code over the sample data. A write-request guard and a Chart-Pairing Validator (no pie charts on negative CAPEX variance) sit on top.
    - Executes every recipe under the active persona's row-level security (`Program Director`, `Workstream Lead`, `Finance Lead`, `External Partner`) with a **Who Has Access** provenance inspector.
    - Includes playbook-grounded Governance Q&A powered by **BM25 + 3-gram Reciprocal Rank Fusion (RRF)** with clause citations and **strict abstention** when customer guidance does not exist.
 3. **Live Governed MCP Console + Runnable Python Stdio MCP Server (`Claude` / `ChatGPT` / `Copilot`):**
@@ -28,13 +28,13 @@ Exploring `getconductor.com` and `app.getconductor.com` shows a clear technical 
 
 ## Scope & Honest Boundary
 
-This sandbox implements the deterministic governance, RBAC/RLS, recipe compilation, RRF playbook retrieval, and governed MCP layers in browser TypeScript and zero-dependency Python. It deliberately does not simulate single-tenant Azure database isolation, production .NET 8 services, Keycloak OIDC federation, or live SAP/Power BI/Microsoft Teams sync at Fortune 500 scale.
+This sandbox implements the deterministic governance, RBAC/RLS, recipe matching, RRF playbook retrieval, and governed MCP layers in browser TypeScript and zero-dependency Python. It calls no language model, runs no database, and deliberately does not simulate single-tenant Azure database isolation, production .NET 8 services, Keycloak OIDC federation, or live SAP/Power BI/Microsoft Teams sync at Fortune 500 scale.
 
 ## Architecture & Cross-Language Verification
 
 - **Frontend:** Vite 6 + React 19 + TypeScript (`src/components/`, `src/engine/`)
 - **Python Backend & Real Stdio MCP Server:** Zero external dependencies (`python/harmony_engine.py`, `python/mcp_server.py`, `python/server.py`)
-- **60-Case TypeScript ↔ Python SHA-256 Parity Suite:** Proves identical canonical outputs across browser TypeScript and Python (`suiteSha256: 8d327277f2ee46f3edc632bd2914e77b3fd7fe24c28b24eb06a08a4cebca36d3`).
+- **60-Case TypeScript ↔ Python SHA-256 Parity Suite:** Proves identical canonical outputs across browser TypeScript and Python (`suiteSha256: 336beaad5a64039618c33e3385520128a312f3e5a9c7f17ee6b236869baa9279`).
 
 ### Run Locally & Verify
 

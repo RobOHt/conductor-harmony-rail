@@ -371,7 +371,8 @@ export const EvalFieldNotesView: React.FC<EvalFieldNotesViewProps> = ({ onNotify
                 <div>
                   <strong>Demonstrated Deterministically Here:</strong> Pure TypeScript + Python 3
                   parity engine (60/60 identical SHA-256 cases), 4-persona RBAC &amp; Row-Level
-                  Security, zero-customer-row SQL recipe compilation, SQL write-injection blocking,
+                  Security, six fixed SQL recipes matched by keyword with no model call, SQL
+                  write-injection blocking,
                   chart-pairing coercion, BM25+Trigram RRF playbook retrieval with strict abstention,
                   7-tool governed MCP server (interactive + real Python stdio server), and live
                   workplan / stage-gate / KPI / RAID mutations.
@@ -383,8 +384,8 @@ export const EvalFieldNotesView: React.FC<EvalFieldNotesViewProps> = ({ onNotify
                   <strong>Full Single-Tenant Production Scale (Azure / .NET):</strong> Production
                   Conductor deployments add dedicated single-tenant Azure SQL databases, Entra ID /
                   SCIM enterprise identity sync, live SAP/ERP General Ledger connectors, multi-year
-                  portfolio scale (thousands of initiatives), hosted LLM prose synthesis layered atop
-                  the deterministic recipe &amp; RBAC rails, and SOC 2 / ISO 27001 immutable audit
+                  portfolio scale (thousands of initiatives), a hosted LLM that writes the
+                  recipe for an open question and drafts prose, and SOC 2 / ISO 27001 immutable audit
                   retention.
                 </div>
               </div>
