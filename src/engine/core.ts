@@ -1061,15 +1061,14 @@ function classifyRecipeIntent(queryText: string): RecipeSpec['intent'] | null {
   ) {
     return 'calculated_field_formula';
   }
-  if (q.includes('capex') || q.includes('variance') || q.includes('past g3') || q.includes('g3')) {
+  if (q.includes('capex') || q.includes('capital spend') || q.includes('capital expenditure')) {
     return 'capex_variance_past_g3';
   }
   if (
     q.includes('general ledger') ||
     q.includes('gl code') ||
-    q.includes('gl ') ||
+    /\bgl\b/.test(q) ||
     q.includes('p&l') ||
-    q.includes('trace') ||
     q.includes('benefits')
   ) {
     return 'fy26_benefits_gl_trace';

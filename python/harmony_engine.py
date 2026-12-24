@@ -1067,9 +1067,9 @@ def _classify_recipe_intent(query_text: str) -> Optional[str]:
     q = query_text.lower()
     if any(k in q for k in ("formula", "calculated field", "custom field", "expression")):
         return "calculated_field_formula"
-    if any(k in q for k in ("capex", "variance", "past g3", "g3")):
+    if any(k in q for k in ("capex", "capital spend", "capital expenditure")):
         return "capex_variance_past_g3"
-    if any(k in q for k in ("general ledger", "gl code", "gl ", "p&l", "trace", "benefits")):
+    if any(k in q for k in ("general ledger", "gl code", "p&l", "benefits")) or re.search(r"\bgl\b", q):
         return "fy26_benefits_gl_trace"
     if any(k in q for k in ("contract", "ctr-", "custom object")):
         return "at_risk_contracts_quarter"

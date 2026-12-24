@@ -2,6 +2,9 @@
   "recipeRefuses": [
     "which initiatives in my workstream are waiting on a regulatory dependency, and who owns each one",
     "actual spend by portfolio, each quarter",
+    "schedule variance by workstream",
+    "trace the dependency chain for the ERP rollout",
+    "what is holding up G3",
     "who is managing the ERP rollout",
     "what is the weather in Toronto"
   ],
