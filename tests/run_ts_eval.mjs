@@ -30,16 +30,22 @@ async function main() {
     process.exit(1);
   }
 
-  // A question no recipe covers must be refused, and every preset must still run. Report on stderr
-  // because verify_parity.py parses stdout as JSON.
+  // Questions nothing covers must be refused, and the rest must reach the right recipe or clause.
+  // Report on stderr because verify_parity.py parses stdout as JSON.
   const state = engine.getInitialPortfolioState();
-  const unmatched = JSON.parse(readFileSync(path.join(__dirname, 'unmatched_questions.json'), 'utf8'));
-  const answered = unmatched.filter((q) => engine.compileAndRunRecipe(state, 'director', q).ok);
+  const want = JSON.parse(readFileSync(path.join(__dirname, 'question_matching.json'), 'utf8'));
+  const answered = [
+    ...want.recipeRefuses.filter((q) => engine.compileAndRunRecipe(state, 'director', q).ok),
+    ...want.playbookAbstains.filter((q) => !engine.askPlaybook(state, q).abstained),
+  ];
+  const wrongClause = Object.entries(want.playbookAnswers).filter(
+    ([q, id]) => engine.askPlaybook(state, q).citations[0]?.clauseId !== id,
+  );
   const broken = engine
     .getRecipePresets()
     .filter((p) => !engine.compileAndRunRecipe(state, 'director', p.query).ok);
-  if (answered.length || broken.length) {
-    console.error('Recipe matching failed', { answered, broken: broken.map((p) => p.id) });
+  if (answered.length || wrongClause.length || broken.length) {
+    console.error('Question matching failed', { answered, wrongClause, broken: broken.map((p) => p.id) });
     process.exit(1);
   }
 }

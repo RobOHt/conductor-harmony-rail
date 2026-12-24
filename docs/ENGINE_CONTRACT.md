@@ -74,7 +74,8 @@ Deterministically computes `recommendedRag`:
   1. Pure deterministic **BM25** (`k1=1.2, b=0.75`) over lowercased alphanumeric tokens.
   2. Character **3-gram cosine similarity** (semantic/lexical neighbor signal).
   3. **Reciprocal Rank Fusion (RRF)** with `k = 60`: `rrfScore = 1/(60 + bm25Rank) + 1/(60 + trigramRank)`.
-- **Strict Abstention Rule**: If the top hit has `bm25Score < 0.85` AND `trigramSim < 0.14` (i.e. topic does not exist in customer-authored playbook, e.g. travel reimbursement, crypto treasury, PTO policy, custom vendor SLAs not in playbook), returns `abstained: true`, `answer: "No matching guidance exists in your Conductor governance playbook for this question. Harmony does not invent policy criteria when guidance is absent."`, `citations: []`.
+- **Abstention**: returns `abstained: true` with no citations when the best clause covers less than half of the question's words (a word matches on equality or its first five letters), when the question names a gate the playbook does not have, or when `bm25Score < 0.85` and `trigramSim < 0.14`.
+- **Named gates**: a question about Gate 3 is never answered with another gate's clause. `tests/question_matching.json` holds the checks both runners use.
 
 ## 9. Governed MCP Server (`handleMcpToolCall(state, req)` — 7 Tools)
 All 7 tools validate caller RBAC (`personaId`) and return structured `McpToolCallResponse` + append to `auditLog` (returning updated `state` alongside `response`):

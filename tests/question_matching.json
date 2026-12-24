@@ -1,0 +1,24 @@
+{
+  "recipeRefuses": [
+    "which initiatives in my workstream are waiting on a regulatory dependency, and who owns each one",
+    "actual spend by portfolio, each quarter",
+    "who is managing the ERP rollout",
+    "what is the weather in Toronto"
+  ],
+  "playbookAbstains": [
+    "which initiatives in my workstream are waiting on a regulatory dependency, and who owns each one",
+    "what does Gate 5 examine",
+    "who approves a hiring request",
+    "what is the dress code in the office",
+    "what is our data retention period",
+    "what are the holiday dates for 2027"
+  ],
+  "playbookAnswers": {
+    "what Gate 3 actually examines": "PB-G3",
+    "what a Gate 2 review examines": "PB-G2",
+    "why is my initiative not yet eligible to submit for Gate 4": "PB-G4",
+    "Why are fields locked during Gate 3?": "PB-G3",
+    "How often do we review RAG status?": "PB-RAG",
+    "Can the MCP server publish a report without approval?": "PB-MCP"
+  }
+}

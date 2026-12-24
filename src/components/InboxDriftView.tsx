@@ -267,7 +267,7 @@ export const InboxDriftView: React.FC<InboxDriftViewProps> = ({
             {driftCount}
           </div>
           <div className="stat-meta">
-            + {insightCount} Harmony <span style={{ color: '#6D28D9', fontWeight: 600 }}>✦ AI Insights</span>
+            + {insightCount} <span style={{ color: '#6D28D9', fontWeight: 600 }}>✦ Insights</span>
           </div>
         </div>
 
@@ -346,7 +346,7 @@ export const InboxDriftView: React.FC<InboxDriftViewProps> = ({
           <div className="card-header">
             <h2 className="card-title">
               <Sparkles size={15} color="#6D28D9" />
-              Your Inbox — Execution Drift &amp; AI Insights
+              Your Inbox — Execution Drift &amp; Insights
             </h2>
             <div className="filter-strip">
               {(['all', 'Drift Alert', 'AI Insight'] as const).map((kind) => (
@@ -360,7 +360,7 @@ export const InboxDriftView: React.FC<InboxDriftViewProps> = ({
                     ? `All (${driftAlerts.length})`
                     : kind === 'Drift Alert'
                       ? `Drift (${driftCount})`
-                      : `✦ AI Insights (${insightCount})`}
+                      : `✦ Insights (${insightCount})`}
                 </button>
               ))}
             </div>
@@ -432,7 +432,7 @@ export const InboxDriftView: React.FC<InboxDriftViewProps> = ({
                       <div className="drift-meta-row">
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           {isAi ? (
-                            <span className="pill pill-violet">✦ AI Insight</span>
+                            <span className="pill pill-violet">✦ Insight</span>
                           ) : (
                             <span
                               className={`pill ${
@@ -708,7 +708,7 @@ export const InboxDriftView: React.FC<InboxDriftViewProps> = ({
                       >
                         Harmony Draft Health Review Commentary (Editable)
                       </label>
-                      <span className="pill pill-violet">✦ Drafted by Harmony</span>
+                      <span className="pill pill-violet">✦ Drafted by Fixed Rules</span>
                     </div>
                     <textarea
                       id="draft-commentary-input"

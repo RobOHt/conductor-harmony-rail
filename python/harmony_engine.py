@@ -1563,12 +1563,21 @@ def _cosine_sim(a: Dict[str, int], b: Dict[str, int]) -> float:
     return dot / (math.sqrt(norm_a) * math.sqrt(norm_b))
 
 
+def _named_gates(text: str) -> List[str]:
+    """Gates a question names by number, such as 'Gate 3' or 'G3'."""
+    return ["G" + n for n in re.findall(r"\bg(?:ates?)?[\s-]*([0-9]+)\b", text, re.I)]
+
+
+def _same_word(a: str, b: str) -> bool:
+    """Same word, or the same first five letters, so 'examines' matches 'examine'."""
+    return a == b or (len(a) >= 5 and len(b) >= 5 and a[:5] == b[:5])
+
+
 def ask_playbook(state: Dict[str, Any], question: str) -> Dict[str, Any]:
     trimmed = question.strip()
     q_tokens = _tokenize_playbook(trimmed)
     abstention_answer = (
-        "No matching guidance exists in your Conductor governance playbook for this question. "
-        "Harmony does not invent policy criteria when guidance is absent."
+        "No clause in the sample playbook clearly answers this question, so nothing was made up."
     )
 
     playbook = state.get("playbook", [])
@@ -1654,8 +1663,21 @@ def ask_playbook(state: Dict[str, Any], question: str) -> Dict[str, Any]:
         key=lambda x: (-x["rrfScore"], -x["bm25Score"], -x["trigramSim"], x["clause"]["id"])
     )
 
-    top = scored[0]
-    if top["bm25Score"] < 0.85 and top["trigramSim"] < 0.14:
+    # A question that names a gate is never answered with a different gate's clause.
+    gates = _named_gates(trimmed)
+    pool = [s for s in scored if not gates or not s["clause"].get("gateCode") or s["clause"]["gateCode"] in gates]
+    gate_known = not gates or any(c.get("gateCode") in gates for c in playbook)
+
+    # Abstain when the best clause covers less than half of the words in the question.
+    top = pool[0] if pool else None
+    top_words = next((list(d["tf"]) for d in docs if top and d["clause"]["id"] == top["clause"]["id"]), [])
+    covered = sum(any(_same_word(t, w) for w in top_words) for t in unique_q)
+    if (
+        top is None
+        or not gate_known
+        or covered / len(unique_q) < 0.5
+        or (top["bm25Score"] < 0.85 and top["trigramSim"] < 0.14)
+    ):
         return {
             "question": trimmed,
             "abstained": True,
@@ -1666,7 +1688,7 @@ def ask_playbook(state: Dict[str, Any], question: str) -> Dict[str, Any]:
 
     chosen = [
         item
-        for idx, item in enumerate(scored)
+        for idx, item in enumerate(pool)
         if idx == 0 or (idx < 3 and (item["bm25Score"] >= 0.65 or item["trigramSim"] >= 0.14))
     ]
     confidence_score = round_half_up(

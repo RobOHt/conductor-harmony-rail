@@ -122,7 +122,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="brand-title">
               CONDUCTOR <span className="brand-dot">·</span> HARMONY RAIL
             </span>
-            <span className="brand-sub">Governed Execution Intelligence</span>
+            <span className="brand-sub">Unofficial sandbox · sample data</span>
           </div>
         </div>
 

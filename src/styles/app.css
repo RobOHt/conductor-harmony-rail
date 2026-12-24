@@ -1149,9 +1149,6 @@ button {
     padding: 8px 12px;
     gap: 8px;
   }
-  .brand-sub {
-    display: none;
-  }
   .nav-pill {
     padding: 6px 8px;
     font-size: 12px;

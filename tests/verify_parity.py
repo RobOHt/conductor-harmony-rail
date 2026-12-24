@@ -70,11 +70,15 @@ def main() -> None:
     import harmony_engine as engine
 
     state = engine.get_initial_portfolio_state()
-    with open(os.path.join(ROOT, "tests", "unmatched_questions.json"), encoding="utf-8") as fh:
-        questions = json.load(fh)
-    answered = [q for q in questions if engine.compile_and_run_recipe(state, "director", q)["ok"]]
-    assert not answered, f"Questions no recipe covers were answered anyway: {answered}"
-    print(f"{len(questions)}/{len(questions)} UNMATCHED QUESTIONS REFUSED")
+    with open(os.path.join(ROOT, "tests", "question_matching.json"), encoding="utf-8") as fh:
+        want = json.load(fh)
+    answered = [q for q in want["recipeRefuses"] if engine.compile_and_run_recipe(state, "director", q)["ok"]]
+    answered += [q for q in want["playbookAbstains"] if not engine.ask_playbook(state, q)["abstained"]]
+    assert not answered, f"Questions nothing covers were answered anyway: {answered}"
+    for question, clause_id in want["playbookAnswers"].items():
+        cited = [c["clauseId"] for c in engine.ask_playbook(state, question)["citations"]]
+        assert cited[:1] == [clause_id], f"{question!r} cited {cited}, expected {clause_id}"
+    print(f"{sum(len(v) for v in want.values())} QUESTION MATCHING CHECKS PASSED")
 
 
 if __name__ == "__main__":

@@ -1536,11 +1536,21 @@ function cosineSim(a: Map<string, number>, b: Map<string, number>): number {
   return dot / (Math.sqrt(normA) * Math.sqrt(normB));
 }
 
+/** Gates a question names by number, such as 'Gate 3' or 'G3'. */
+function namedGates(text: string): string[] {
+  return Array.from(text.matchAll(/\bg(?:ates?)?[\s-]*(\d+)\b/gi), (m) => 'G' + m[1]);
+}
+
+/** Same word, or the same first five letters, so 'examines' matches 'examine'. */
+function sameWord(a: string, b: string): boolean {
+  return a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5));
+}
+
 export function askPlaybook(state: PortfolioState, question: string): PlaybookAnswer {
   const trimmed = question.trim();
   const qTokens = tokenizePlaybook(trimmed);
   const abstentionAnswer =
-    'No matching guidance exists in your Conductor governance playbook for this question. Harmony does not invent policy criteria when guidance is absent.';
+    'No clause in the sample playbook clearly answers this question, so nothing was made up.';
 
   if (qTokens.length === 0 || state.playbook.length === 0) {
     return {
@@ -1638,8 +1648,24 @@ export function askPlaybook(state: PortfolioState, question: string): PlaybookAn
     return cmpStr(a.clause.id, c.clause.id);
   });
 
-  const top = scored[0];
-  if (top.bm25Score < 0.85 && top.trigramSim < 0.14) {
+  // A question that names a gate is never answered with a different gate's clause.
+  const gates = namedGates(trimmed);
+  const pool = gates.length
+    ? scored.filter((s) => !s.clause.gateCode || gates.includes(s.clause.gateCode))
+    : scored;
+  const gateKnown =
+    gates.length === 0 || state.playbook.some((c) => c.gateCode && gates.includes(c.gateCode));
+
+  // Abstain when the best clause covers less than half of the words in the question.
+  const top = pool[0];
+  const topWords = top ? Array.from(docs.find((d) => d.clause.id === top.clause.id)!.tf.keys()) : [];
+  const covered = uniqueQTokens.filter((t) => topWords.some((w) => sameWord(t, w))).length;
+  if (
+    !top ||
+    !gateKnown ||
+    covered / uniqueQTokens.length < 0.5 ||
+    (top.bm25Score < 0.85 && top.trigramSim < 0.14)
+  ) {
     return {
       question: trimmed,
       abstained: true,
@@ -1649,7 +1675,7 @@ export function askPlaybook(state: PortfolioState, question: string): PlaybookAn
     };
   }
 
-  const chosen = scored.filter(
+  const chosen = pool.filter(
     (item, idx) => idx === 0 || (idx < 3 && (item.bm25Score >= 0.65 || item.trigramSim >= 0.14)),
   );
   const confidenceScore = roundHalfUp(

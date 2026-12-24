@@ -19,7 +19,7 @@ Exploring `getconductor.com` and `app.getconductor.com` shows a clear technical 
 2. **Recipe & RBAC Lab (follows Exhibit 9, plus Harmony Explain):**
    - Matches a question by keyword to one of six fixed, read-only SQL recipes and refuses questions none of them covers. In Conductor a model writes the recipe, and here no model is called. The SQL is shown for reading while the same filters run in code over the sample data. A write-request guard and a Chart-Pairing Validator (no pie charts on negative CAPEX variance) sit on top.
    - Executes every recipe under the active persona's row-level security (`Program Director`, `Workstream Lead`, `Finance Lead`, `External Partner`) with a **Who Has Access** provenance inspector.
-   - Includes playbook-grounded Governance Q&A powered by **BM25 + 3-gram Reciprocal Rank Fusion (RRF)** with clause citations and **strict abstention** when customer guidance does not exist.
+   - Includes playbook-grounded Governance Q&A powered by **BM25 + 3-gram Reciprocal Rank Fusion (RRF)** with clause citations. It abstains when the best clause covers less than half of the question, and never answers about one gate with another gate's clause.
 3. **Live Governed MCP Console + Runnable Python Stdio MCP Server (`Claude` / `ChatGPT` / `Copilot`):**
    - Implements all 7 Conductor MCP tools (`get_portfolio_health`, `query_kpis`, `get_benefits_trace`, `get_gate_status`, `savings_plan_read`, `create_flash_report`, `request_approval`) with live JSON-RPC 2.0 inspection, human-confirmation write gates, `DRAFT`-only flash reports, an immutable audit trail, and 6 one-click adversarial security probes.
 4. **Workplan Timeline, Stage Gates, KPI Locks & RAID:**
@@ -34,7 +34,7 @@ This sandbox implements the deterministic governance, RBAC/RLS, recipe matching,
 
 - **Frontend:** Vite 6 + React 19 + TypeScript (`src/components/`, `src/engine/`)
 - **Python Backend & Real Stdio MCP Server:** Zero external dependencies (`python/harmony_engine.py`, `python/mcp_server.py`, `python/server.py`)
-- **60-Case TypeScript ↔ Python SHA-256 Parity Suite:** Proves identical canonical outputs across browser TypeScript and Python (`suiteSha256: 336beaad5a64039618c33e3385520128a312f3e5a9c7f17ee6b236869baa9279`).
+- **60-Case TypeScript ↔ Python SHA-256 Parity Suite:** Proves identical canonical outputs across browser TypeScript and Python (`suiteSha256: 4987315ca04c82c4a7f57f95d4268fce466d7395fd14d5855c56542f4c91fb37`).
 
 ### Run Locally & Verify
 
